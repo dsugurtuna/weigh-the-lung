@@ -1,0 +1,45 @@
+{
+  "n_patients": 200,
+  "n_scans": 400,
+  "n_warps": 140,
+  "failures": [],
+  "split_counts": {
+    "train_bo": 70,
+    "eval_fib_pos": 40,
+    "eval_neg": 40,
+    "test_bflag": 20,
+    "val_bo": 15,
+    "test_bo": 15
+  },
+  "sub_stratum_counts": {
+    "bo": 100,
+    "breath_one_only": 20,
+    "fib_dvol_gt10": 20,
+    "fib_dvol_lt5": 20,
+    "neg_dvol_gt10": 20,
+    "neg_dvol_lt5": 20
+  },
+  "hu_air_p1_median": -1024.0,
+  "hu_body_med_median": -8.37617015838623,
+  "iso_mm_median": 2.65625,
+  "iso_mm_iqr": [
+    2.5,
+    2.8144530057907104
+  ],
+  "warp_abs_dvol_sim_mean": 14.438506384461855,
+  "warp_dvol_sim_range": [
+    -18.34198223310758,
+    18.70132794792816
+  ],
+  "warp_abs_dmass_sim_mean": 0.7154330001391542,
+  "warp_dmass_sim_max": 1.7336461148626414,
+  "peak_ctfm_dir_mb": 835.4448871612549,
+  "final_ctfm_dir_mb": 301.26883029937744,
+  "total_runtime_sec": 1011.1077954999928,
+  "device": "mps",
+  "emb_s5_shape": [
+    200,
+    512
+  ],
+  "emb_s5_mean_std": 3.0080161094665527
+}

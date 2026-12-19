@@ -1,0 +1,7 @@
+# The small set needed to run the tests and redraw the two light figures.
+# Same pins as requirements.txt.
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pytest==9.2.0
+scipy==1.18.1

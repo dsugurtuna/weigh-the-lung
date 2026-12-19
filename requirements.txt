@@ -1,0 +1,23 @@
+# Pinned to the versions this analysis was run and verified with
+# (CPython 3.12, macOS arm64, PyTorch MPS backend).
+duckdb==2.0.1
+highdicom==0.29.1
+huggingface-hub==2.8.0
+idc-index==0.14.0
+matplotlib==3.11.2
+monai==1.6.2
+nibabel==5.5.0
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+pyarrow==26.0.1
+pydicom==3.0.2
+pytest==9.2.0
+requests==2.34.2
+s5cmd==0.3.3
+safetensors==0.8.0
+scikit-learn==1.10.0
+scipy==1.18.1
+SimpleITK==2.6.0
+torch==2.11.0
+tqdm==4.70.2
