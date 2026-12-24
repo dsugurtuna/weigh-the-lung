@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-CT-FM Breath-Invariance Study: Leak-free embedding-space adapter training & evaluation on frozen 3D CT-FM
+First CT-FM breath check: embedding-space adapter training & evaluation on frozen 3D CT-FM
 embeddings (512-d final-stage pooled SegResEncoder output).
+
+Read this first: the breath probe in this script learns from train_bo, the same 70 pairs that train
+M1, M3 and M4. A low probe r here does not prove that the breath is gone. new_people_check/ tests M3
+with a new probe on new people, and there the breath can still be read.
 
 Strictly disjoint PatientID splits enforced programmatically:
   - train_bo (n=70): real NLST breath-only pairs (|dV|>10%, |dM|<3%) + 2 synthetic
@@ -296,11 +300,12 @@ def breath_axis_erasure_metrics(
     idx_eval_hi: np.ndarray,
     u_ref_frozen: np.ndarray,
 ) -> dict:
-    """Measure whether the physical breath signal (dvol_pct / dHU) is actually erased
-    in representation z, via:
+    """Measure how well the physical breath signal (dvol_pct / dHU) can be read from
+    representation z, via:
       1) Out-of-sample Ridge probe trained on train_bo (z2-z1 -> dvol_pct), applied
-         to held-out test_all35 and eval_hi (Pearson r and R^2). Lower |r| = less
-         linearly decodable breath volume swing.
+         to held-out test_all35 and eval_hi (Pearson r and R^2). A low |r| only says
+         that this probe cannot read the breath swing. The probe learns from the pairs
+         that trained M1, M3 and M4, so a new probe may still read it.
       2) Remaining projection energy along the frozen train breath axis u_ref_frozen
          (for same-space models) and correlation of delta(z · u_ref_frozen) with dvol_pct.
     """

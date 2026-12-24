@@ -4,7 +4,7 @@ This report holds the full methods and every table behind the [README](../README
 
 1. 39,330 yearly scan pairs from 22,111 patients in NLST, analysed from public measurement tables.
 2. A check on the raw images of 172 scans: 140 from NLST and 32 same-day repeat scans from RIDER Lung CT.
-3. A pilot with the CT-FM model on 400 NLST scans and 140 synthetic warps.
+3. A pilot with the CT-FM model on 400 NLST scans and 140 synthetic warps, and a harder check of its result on 320 scans from 160 new people.
 
 Full citations and licences are in [DATA_SOURCES.md](../DATA_SOURCES.md).
 
@@ -21,7 +21,7 @@ A few terms used below:
 1. **Mass is steadier than volume when the breath changes.** On G/S/P same-scanner pairs (n = 26,962), the yearly rSD is **7.24%** for lung volume and **3.95%** for lung mass (1.83 times lower). Changes above 10% fall from **24.55%** of pairs to **4.37%** (5.6 times fewer). On pairs with one flagged weak breath (n = 251), rSD falls from **21.95%** to **5.27%** (4.17 times lower, slope -1.016).
 2. **Air HU drift breaks raw mass on Toshiba Aquilion.** On Toshiba same-scanner pairs (n = 2,431), raw mass rSD rises to **16.46%**, and **52.86%** of pairs change by more than 10%. Setting the trachea median to -1000 HU brings rSD down to **5.70%**. A two-point fix (trachea median to -1000 HU, aorta median to +40 HU) brings it to **5.11%**, with **8.14%** of pairs above 10% (slope -0.977). Applying the fix to Toshiba pairs only cuts mass changes above 10% across all same-kernel pairs from **9.15%** to **6.39%**. The G/S/P results do not change.
 3. **In the raw images, the numerator carries 56.5% of the breath effect.** Dividing HAA by lung mass instead of lung volume removes the denominator part. In Cohort A (n = 40) the relative rSD falls from **31.5% to 16.2%**, in Cohort B (n = 20) from **63.0% to 41.0%**, and in Cohort D (n = 16) from **9.5% to 4.1%**. On pooled breath swings (A_hi plus B, n = 45), **56.5%** of the variance of Δlog HAA% comes from the numerator (V_HAA, slope -1.21, r = -0.94) and **43.5%** from the denominator. HU calibration leaves this share almost unchanged (**55.8%** with the one-point fix, **56.0%** with the two-point fix).
-4. **The CT-FM adapter pilot is mixed.** Pairs picked by mass (large volume change, small mass change) teach a frozen CT-FM encoder (`SegResEncoder`, 77.76M parameters) something that synthetic warps do not. With 70 training pairs, a residual MLP (M3) removes most of the breath signal. The Ridge probe for volume change falls from r = +0.537 to **+0.070**, against **+0.633** for synthetic warps. M3 also lowers the distance between paired scans on every held-out split (p <= 0.014). But single-scan `fibrosis61` AUROC drops from 0.673 to 0.580 (p = 0.020).
+4. **The CT-FM adapter did not remove the breath.** I trained a small residual MLP (M3) on top of a frozen CT-FM encoder (`SegResEncoder`, 77.76M parameters), with 70 pairs picked by mass (large volume change, small mass change). In the first check it looked like a success. A Ridge probe for volume change fell from r = +0.537 to **+0.070** on 35 held-out pairs. But that probe had learned from the same 70 pairs as M3. A new probe, trained and tested on 60 new people, still reads the breath: r = **+0.613** without M3 and **+0.522** with it. The drop in single-scan `fibrosis61` AUROC from the first check (0.673 to 0.580, p = 0.020) is not confirmed in 100 new people (0.641 to 0.612, 95% range of the change -0.092 to +0.032).
 
 ## 1. NLST table analysis (39,330 pairs)
 
@@ -119,7 +119,11 @@ The median HU of outside air in the image corners is **-1030.5**, and a median o
 
 ![Raw image check](../voxel_study/voxel_validation_figure.png)
 
-## 3. CT-FM breath pilot (mixed result)
+## 3. CT-FM breath pilot (it did not hold up)
+
+This part has two steps. The first check covers seven models on 200 people. The harder check tests the best looking one (M3) on 160 new people. The second one is the result to go by.
+
+### The first check
 
 - **Model:** `project-lighter/ct_fm_feature_extractor` (Apache-2.0, `SegResEncoder`, 77.76M parameters). The weights load with 0 missing and 0 unexpected keys. The input is a 128^3 body crop in SPL orientation at isotropic spacing (median 2.656 mm).
 - **Splits by patient** (non-Toshiba, same scanner, same slice thickness; 200 patients, 400 scans):
@@ -143,7 +147,7 @@ The seven models:
 How to read the columns:
 
 - **L2:** the mean distance between the two scans of a pair, divided by the mean distance between different patients. Lower means the pair sits closer together. `eval_hi` holds the pairs from the 80 evaluation patients with |ΔV| > 10%, and `eval_lo` those with |ΔV| < 5%.
-- **`dvol` Ridge r:** a Ridge probe is trained on `train_bo` to predict the volume change from the difference between the two embeddings. This is its Pearson r on `test_all35`. Near zero means the breath can no longer be read out.
+- **`dvol` Ridge r:** a Ridge probe is trained on `train_bo` to predict the volume change from the difference between the two embeddings. This is its Pearson r on `test_all35`. Near zero means that this one probe cannot read the breath. It does not prove that the breath is gone, because the probe learned from the same pairs that trained M1, M3 and M4.
 - **AUROC:** a linear probe for the fibrosis flag (`fib61`) or the emphysema flag (`emp59_any`). Mean uses both scans. Scan 1 uses the first scan only.
 - **Flip:** among pairs with |ΔV| > 10%, the share where the predicted `fib61` label differs between the two scans.
 - **Re-ID top-1:** how often the nearest first scan to a second scan belongs to the same patient, on the 35 test pairs.
@@ -158,16 +162,48 @@ How to read the columns:
 | M4a: linear, mean direction removed | 0.634 | 0.658 | 0.648 | 0.600 / 0.687 | -0.306 | **0.738** | 0.664 | 0.663 | 35.0% | 42.9% |
 | M4b: linear, first PCA direction removed | 0.644 | 0.686 | 0.668 | 0.622 / 0.671 | +0.558 | **0.747** | 0.643 | 0.687 | 45.0% | 48.6% |
 
-### What the results say
+What the first check says:
 
-- **Mass-picked pairs teach the breath direction. Synthetic warps do not.** After M3, the Ridge probe can no longer read the volume change on the 35 test pairs (r = +0.070, down from +0.537). After training on synthetic warps (M2) it still can (r = +0.633).
+- **M3 looked like it worked.** After M3, the Ridge probe can no longer read the volume change on the 35 test pairs (r = +0.070, down from +0.537). After training on synthetic warps (M2) it still can (r = +0.633). The harder check below shows why this is not enough.
 - **Paired bootstraps, M3 against M0b (1,000 draws).** On `test_all35` the L2 change is -0.069 (p < 0.001). On `test_bo` it is -0.053 (p = 0.014). On `test_bflag` it is -0.083 (p = 0.010). On `eval_hi` it is -0.067 (p < 0.001). Single-scan `fib61` AUROC drops by 0.092 (95% CI -0.174 to -0.020, p = 0.020). With the mean of both scans the drop is 0.042 (p = 0.114).
-- **Why there is a trade-off.** The breath direction is a small part of what changes in a year. On `test_all35`, only 7.6% of the squared change in the frozen embedding lies along the mean breath direction of the training pairs (`u_ref_energy_frac_t35` for M0b in the results file). The rest is everything else that differs between two scans. An adapter that pulls whole pairs together removes some of that too, and some of it carries disease signal.
-- **Leads for later.** Frozen `s4` features (256-d) beat `s5` on `emphysema59_any` (0.742 against 0.686). Linear PCA with k = 8 lifts Re-ID from 42.9% to 65.7%, with a `dvol` Ridge r of -0.031 and a `fib61` mean AUROC of 0.716.
+- **The breath is a small part of the change.** On `test_all35`, only 7.6% of the squared change in the frozen embedding lies along the mean breath direction of the training pairs (`u_ref_energy_frac_t35` for M0b in the results file). The rest is everything else that differs between two scans. An adapter that pulls whole pairs together can remove some of that too.
+- **Leads for later.** Frozen `s4` features (256-d) beat `s5` on `emphysema59_any` (0.742 against 0.686). Linear PCA with k = 8 lifts Re-ID from 42.9% to 65.7%, with a `dvol` Ridge r of -0.031 and a `fib61` mean AUROC of 0.716. That r comes from the easy probe, so it needs the harder check first.
 
 All metrics are in [ml_results.json](../ctfm_ml/ml_results.json).
 
 ![CT-FM breath pilot](../ctfm_ml/ctfm_breath_invariance.png)
+
+### The harder check: new people and a new probe
+
+M3 was trained to pull the 70 `train_bo` pairs together. The Ridge probe learned from those same 70 pairs. So a low r can mean two things: the breath is gone, or this probe had little left to learn from. New people and a new probe can tell them apart.
+
+- **People for the breath (60):** 40 breath-only pairs (|ΔV| > 10%, |ΔM| < 3%) and 20 pairs with one flagged weak breath. The volume changes run from -29.9% to +61.8%.
+- **People for the scarring flag (100):** 50 with `fib61` on both scans. The other 50 have no scarring, emphysema, pleural, atelectasis or consolidation flag on either scan, and no confirmed lung cancer.
+- All 160 are G/S/P same-scanner pairs with the same slice thickness, and none of them was among the first 200 patients.
+- **Adapter:** M3, trained again with the same settings and the same three seeds. For every seed, its L2, Re-ID and scan 1 `fib61` scores are identical to the published ones.
+- **New probe:** it predicts the volume change in percent from the difference between the two embeddings. It learns from the new people only, in five folds, so nobody is predicted by a probe that saw them. The inputs are scaled (`StandardScaler`), then `RidgeCV` picks alpha from 1, 10, 50, 200 and 1000. The curved probe is the same with an RBF SVR (C = 10).
+- **Pass mark:** |r| with the adapter at most half of |r| without it, and below 0.25. I wrote it to a local file before I had the results. It was not registered in public.
+
+| Probe | Learned from | Tested on | r without M3 | r with M3, mean of 3 seeds | r with M3, each seed |
+|---|---|---|---:|---:|---|
+| First probe, as in the table above | 70 training pairs | 35 test pairs | +0.537 | +0.070 | 0.067, 0.039, 0.104 |
+| First probe, inputs scaled | 70 training pairs | 35 test pairs | +0.573 | +0.207 | 0.218, 0.141, 0.261 |
+| First probe, inputs scaled | 70 training pairs | 60 new people | +0.508 | +0.280 | 0.300, 0.204, 0.335 |
+| New probe | the 35 test pairs, five folds | 35 test pairs | +0.470 | +0.491 | 0.455, 0.557, 0.461 |
+| **New probe** | **60 new people, five folds** | **60 new people** | **+0.613** | **+0.505** | 0.527, 0.450, 0.540 |
+| New curved probe | 60 new people, five folds | 60 new people | +0.264 | +0.246 | 0.212, 0.210, 0.317 |
+
+What the harder check says:
+
+- **The breath is still there.** On the 60 new people, r falls from +0.613 to +0.505. Both parts of the pass mark are missed.
+- **The probe made the difference, not the people.** On the same 35 test pairs, the first probe drops to +0.070 while a new one reads the breath as well with M3 (+0.491) as without it (+0.470).
+- **Closer is not the same as blind.** M3 does bring the two scans of a pair closer in the 60 new people (L2 from 0.641 to 0.594, p = 0.002). What is left still follows the breath.
+- **The cost is not confirmed.** Scan 1 `fib61` AUROC goes from 0.641 to 0.612 in the 100 new people. The change is -0.029, with a 95% range of -0.092 to +0.032. With both scans it goes from 0.659 to 0.661. A small real cost is still possible.
+- **Other versions did no better.** I put 14 other ways to hide the breath through the same check. Among them were lung-masked pooling over several scales (`s4` and `s5`) and removing a rank-k subspace. None met the pass mark. The lowest r was +0.447.
+
+[new_people_check](../ctfm_ml/new_people_check/) holds the probes' guesses for the new people, without patient IDs, and a script that recomputes the numbers. There, the guesses with M3 are averaged over the three seeds first. That gives r = +0.522 (95% range 0.309 to 0.702) with M3 and +0.613 (0.434 to 0.756) without it. The change is -0.090 (-0.231 to +0.051). The code that picked the new people and read their scans is not in this repository.
+
+![A new probe still reads the breath](../ctfm_ml/new_people_check/breath_still_readable.png)
 
 ## 4. The command line tool
 
@@ -181,5 +217,5 @@ The answer is one of four labels: `USE_MASS_NORMALIZATION`, `NO_VOLUME_ARTIFACT`
 
 - NLST code 61 in `nlst_ctab` mixes reticulation, honeycombing, fibrosis and focal scar. There are no pixel-level fibrosis labels. The HAA bands are stand-ins based on attenuation.
 - Mass is conserved when the tissue stays the same and only the breath changes. In acute oedema, pneumonitis or alveolar inflammation, fluid adds real lung mass. There a change in mass is signal and not noise.
-- The CT-FM pilot uses 70 yearly training pairs and one global-pooled 512-d embedding. Lung-masked pooling over several scales (`s4` and `s5`) and removing a rank-k subspace are the baselines to try before any larger fine-tuning run.
+- The CT-FM pilot uses 70 yearly training pairs and one global-pooled 512-d embedding. The harder check has 60 people for the breath and 100 for the scarring flag, so it can miss small effects.
 - The Toshiba raw image audit has 10 pairs. Use 16.46% to 5.11% (n = 2,431) as the cohort estimate and 12.15% to 1.49% (n = 10) as a raw image confirmation.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Draw the 4-panel CT-FM breath-invariance figure:
+Draw the 4-panel figure of the first CT-FM breath check:
   ctfm_breath_invariance.png
     (a) Normalized breath-drift ratio across all models on held-out breath-only (n=15)
         and radiologist-flagged breath_one_only (n=20) pairs + eval |dV|>10% (n=40).
@@ -71,7 +71,7 @@ def main() -> None:
     n_emp = cohort["eval_emp_any_pos"]
 
     fig.suptitle(
-        "Weigh the Lung: Real 3D CT-FM Breath-Invariance Adapters on Held-Out NLST Patients",
+        "Weigh the Lung: First Check of the CT-FM Breath Adapters on Held-Out NLST Patients",
         fontsize=13.5, fontweight="bold", y=0.96, color="#0f172a",
     )
     fig.text(

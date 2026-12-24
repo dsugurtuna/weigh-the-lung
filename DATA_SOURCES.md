@@ -28,4 +28,4 @@ If you use or build on this work, please cite the datasets, tools and model it s
 
 ## Privacy
 
-No scan images, patient names or other personal health data are stored here. The CSV files under `voxel_study/data/` hold only the public, de-identified IDC and TCIA IDs and the numbers extracted from the scans.
+No scan images, patient names or other personal health data are stored here. The CSV files under `voxel_study/data/` hold only the public, de-identified IDC and TCIA IDs and the numbers extracted from the scans. The two CSV files under `ctfm_ml/new_people_check/` hold numbers only, with no IDs.

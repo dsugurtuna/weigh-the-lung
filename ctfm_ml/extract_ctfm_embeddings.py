@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CT-FM Breath-Invariance Study: Select strictly patient-disjoint NLST cohort, stream CT DICOMs
+CT-FM breath study: Select strictly patient-disjoint NLST cohort, stream CT DICOMs
 in disk-safe batches from IDC, preprocess to 128^3 SPL isotropic body-cropped
 volumes, extract frozen 3D CT-FM embeddings (SegResEncoder, 512-d final stage
 + multi-scale s3/s4 pooled features), and generate 2 physics-based synthetic

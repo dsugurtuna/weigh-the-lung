@@ -66,17 +66,19 @@ So per gram is better than per litre. It is not a cure.
 
 ![Raw image check, the two-point fix and the split between the two effects](voxel_study/voxel_validation_figure.png)
 
-### 7. Teaching an AI model to ignore the breath gave a mixed result
+### 7. Teaching an AI model to ignore the breath did not work
 
 Last, I tried to make an AI model blind to breath depth. I used CT-FM, a public model that turns a CT scan into a list of 512 numbers. From the trial I picked pairs where volume changed by more than 10% and mass by less than 3%. In those pairs, the breath is the main thing that differs. I trained a small add-on with 70 of them, so that the two scans of a pair end up close together.
 
-It worked for the breath. Before, a simple probe could read the volume change from the model's numbers (r = 0.54). After, it could not (r = 0.07). Scans that I stretched on the computer did not teach the same thing (r = 0.63).
+My first check said it worked. I trained a simple probe to read the volume change from the model's numbers, and tried it on 35 people it had not seen. Without the add-on it could (r = 0.54). With the add-on it could not (r = 0.07).
 
-But it cost something. The model got worse at spotting the scarring flag from a single scan. That score fell from 0.673 to 0.580 (AUROC, p = 0.020). A simpler version that removes just one direction from the numbers kept the scarring score (0.738 against 0.731, using both scans). But it only partly hid the breath (r = -0.31).
+But that check was too easy. The probe had learned from the same 70 pairs that the add-on was trained to pull together. So I ran a harder one, and wrote down the pass mark first. I took 60 new people and let a new probe learn from them. To pass, r had to fall by half and end below 0.25. It went from 0.61 to 0.52. The breath was still there.
 
-So I call this one mixed, and I am leaving it that way.
+![With the add-on, a new probe still reads the change in lung volume](ctfm_ml/new_people_check/breath_still_readable.png)
 
-![The breath test on CT-FM](ctfm_ml/ctfm_breath_invariance.png)
+The first check also showed a cost: the model got worse at spotting the scarring flag from a single scan. That score fell from 0.673 to 0.580 (AUROC, 80 people, p = 0.020). In 100 new people it fell from 0.641 to 0.612, which is small enough to be chance.
+
+So the add-on did not do its job, and I am leaving it there. The lesson I took: to test whether something is gone, use new people and a new probe.
 
 ## What was already known
 
@@ -103,7 +105,7 @@ Three habits help:
 - Mass: volume times density. Density comes from the average HU of the lung: (HU + 1000) / 1000 grams per millilitre. Air counts as 0 and water as 1.
 - Typical change: a robust spread of the percent change between the two scans (1.4826 times the median absolute deviation). A few odd scans cannot pull it around.
 - Raw images: I read the voxels inside the lung outlines and counted those between -600 and -250 HU. The outlines come from TotalSegmentator for the trial scans and from a simple threshold rule for RIDER.
-- AI model: CT-FM, used as it is, with no fine tuning. 400 scans from 200 people, split so that nobody is in both the training and the test set.
+- AI model: CT-FM, used as it is, with no fine tuning. The first check used 400 scans from 200 people, split so that nobody is in both the training and the test set. The harder check used 320 scans from 160 new people.
 - Computer: one Apple silicon Mac.
 
 ## Limits
@@ -111,7 +113,7 @@ Three habits help:
 - One trial. Everyone in it was a current or former heavy smoker, and the scanners are from the early 2000s.
 - The scarring flag in the trial (code 61) mixes reticulation, honeycombing, fibrosis and scars. Nobody outlined the scarred areas. The dense tissue measure is a stand-in based on HU and not a diagnosis.
 - Mass only stays the same when the tissue stays the same. Fluid or inflammation adds real mass. In that case a change in mass is a signal and not noise.
-- The AI model test is small: 70 training pairs, one model and one way of summing up a scan.
+- The AI model test is small: 70 training pairs, 60 new people for the breath, 100 for the scarring flag, one model and one way of summing up a scan.
 - The raw image check on Toshiba has 10 pairs. Use 16.5% to 5.1% (2,431 pairs) as the estimate and 12.1% to 1.5% as a confirmation.
 
 ## What's in here
@@ -125,8 +127,10 @@ Three habits help:
 | `lung_mass_diagnostic.py` | A command line tool that runs the same checks on your own table |
 | `test_lung_mass_diagnostic.py` | Seven tests for the tool |
 | `test_voxel_reproduction.py` | Reruns the raw image analysis and compares it with the saved result |
+| `test_new_people_check.py` | Recomputes the harder AI model check and compares it with this page |
 | `voxel_study/` | The HU fix, the raw image checks and their result tables |
 | `ctfm_ml/` | The AI model test and its results |
+| `ctfm_ml/new_people_check/` | The harder check: the probes' guesses for the new people, and a script that recomputes the numbers |
 | `scripts/` | Download scripts for the public inputs |
 | `docs/TECHNICAL_REPORT.md` | Full methods and every table |
 | `DATA_SOURCES.md` | Where the data comes from and how to credit it |
@@ -142,7 +146,13 @@ pip install -r requirements-test.txt
 pytest
 ```
 
-That runs eight tests. Seven check the command line tool on made-up cohorts. One reruns the raw image analysis from the saved tables and checks that it gives the same numbers.
+That runs eleven tests. Seven check the command line tool on made-up cohorts. One reruns the raw image analysis from the saved tables and checks that it gives the same numbers. The other three recompute the harder AI model check from section 7 and compare it with the numbers on this page.
+
+To see all the numbers of that check and redraw its figure:
+
+```bash
+python ctfm_ml/new_people_check/recompute.py
+```
 
 To try the tool on your own data, make a CSV with one row per scan and these columns: `patient_id`, `visit_date`, `fibrosis_pct`, `lung_vol_ml`, `mean_hu`. These are optional: `trachea_median_hu`, `trachea_p10_hu`, `aorta_median_hu`, `mfr`, `kernel`, `fvc_ml`, `arm`.
 
