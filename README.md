@@ -131,6 +131,7 @@ Three habits help:
 | `voxel_study/` | The HU fix, the raw image checks and their result tables |
 | `ctfm_ml/` | The AI model test and its results |
 | `ctfm_ml/new_people_check/` | The harder check: the probes' guesses for the new people, and a script that recomputes the numbers |
+| `one_patient_control/` | A small 3D model trained from scratch on 1, 4, 16 or 256 patients, and what the extra patients added |
 | `scripts/` | Download scripts for the public inputs |
 | `docs/TECHNICAL_REPORT.md` | Full methods and every table |
 | `DATA_SOURCES.md` | Where the data comes from and how to credit it |
@@ -146,7 +147,7 @@ pip install -r requirements-test.txt
 pytest
 ```
 
-That runs eleven tests. Seven check the command line tool on made-up cohorts. One reruns the raw image analysis from the saved tables and checks that it gives the same numbers. The other three recompute the harder AI model check from section 7 and compare it with the numbers on this page.
+That runs eleven tests. Seven check the command line tool on made-up cohorts. One reruns the raw image analysis from the saved tables and checks that it gives the same numbers. The other three recompute the harder AI model check from section 7 and compare it with the numbers on this page. On a Mac with MLX installed, eight more check the one-patient control.
 
 To see all the numbers of that check and redraw its figure:
 
