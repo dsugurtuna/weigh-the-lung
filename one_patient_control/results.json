@@ -1,0 +1,1198 @@
+{
+ "steps": 12800,
+ "recognition": {
+  "trained on US, tested on US": {
+   "people": 248,
+   "runs": {
+    "untrained": [
+     0.5827,
+     0.5867,
+     0.5302
+    ],
+    "artificial": [
+     0.746,
+     0.7802
+    ],
+    "1": [
+     0.871,
+     0.8427,
+     0.8629,
+     0.8609,
+     0.869,
+     0.8569
+    ],
+    "4": [
+     0.877,
+     0.8427,
+     0.879
+    ],
+    "16": [
+     0.8508,
+     0.8609,
+     0.873
+    ],
+    "256": [
+     0.875,
+     0.8649,
+     0.8629,
+     0.879
+    ]
+   },
+   "thumbnail": 0.6593,
+   "histogram": 0.4536,
+   "five_numbers": 0.256,
+   "ct_fm": 0.7298,
+   "ct_fm_native_spacing": 0.6593,
+   "many_minus_untrained": [
+    0.3039,
+    0.2515,
+    0.3599
+   ],
+   "many_minus_1": [
+    0.0099,
+    -0.0116,
+    0.0321
+   ],
+   "many_minus_4": [
+    0.0042,
+    -0.0245,
+    0.0346
+   ],
+   "many_minus_16": [
+    0.0089,
+    -0.0161,
+    0.0336
+   ]
+  },
+  "trained on US, tested on Istanbul": {
+   "people": 255,
+   "runs": {
+    "untrained": [
+     0.3294,
+     0.3471,
+     0.3725
+    ],
+    "artificial": [
+     0.4745,
+     0.4686
+    ],
+    "1": [
+     0.5529,
+     0.5922,
+     0.6039,
+     0.598,
+     0.5784,
+     0.5863
+    ],
+    "4": [
+     0.5784,
+     0.5765,
+     0.5804
+    ],
+    "16": [
+     0.6216,
+     0.6216,
+     0.5549
+    ],
+    "256": [
+     0.5863,
+     0.6137,
+     0.6118,
+     0.6157
+    ]
+   },
+   "thumbnail": 0.4392,
+   "histogram": 0.2137,
+   "five_numbers": 0.1196,
+   "ct_fm": 0.5294,
+   "ct_fm_native_spacing": 0.3412,
+   "many_minus_untrained": [
+    0.2572,
+    0.2074,
+    0.3082
+   ],
+   "many_minus_1": [
+    0.0216,
+    -0.0083,
+    0.052
+   ],
+   "many_minus_4": [
+    0.0284,
+    -0.0016,
+    0.0588
+   ],
+   "many_minus_16": [
+    0.0075,
+    -0.035,
+    0.0556
+   ]
+  },
+  "trained on Istanbul, tested on US": {
+   "people": 248,
+   "runs": {
+    "untrained": [
+     0.5827,
+     0.5867,
+     0.5302
+    ],
+    "artificial": [],
+    "1": [
+     0.8629,
+     0.8327,
+     0.8569,
+     0.873
+    ],
+    "255": [
+     0.871,
+     0.875,
+     0.8669
+    ]
+   },
+   "thumbnail": 0.6593,
+   "histogram": 0.4536,
+   "five_numbers": 0.256,
+   "many_minus_untrained": [
+    0.3044,
+    0.25,
+    0.3609
+   ],
+   "many_minus_1": [
+    0.0146,
+    -0.0116,
+    0.0428
+   ]
+  }
+ },
+ "recognition_same_scanner": {
+  "trained on US, tested on US": {
+   "people": 248,
+   "runs": {
+    "untrained": [
+     0.7399,
+     0.754,
+     0.7077
+    ],
+    "artificial": [
+     0.8528,
+     0.8891
+    ],
+    "1": [
+     0.9355,
+     0.9194,
+     0.9375,
+     0.9254,
+     0.9355,
+     0.9294
+    ],
+    "4": [
+     0.9516,
+     0.9234,
+     0.9496
+    ],
+    "16": [
+     0.9254,
+     0.9355,
+     0.9355
+    ],
+    "256": [
+     0.9456,
+     0.9395,
+     0.9315,
+     0.9456
+    ]
+   },
+   "thumbnail": 0.8044,
+   "histogram": 0.5988,
+   "five_numbers": 0.502,
+   "ct_fm": 0.8347,
+   "ct_fm_native_spacing": 0.7782,
+   "many_minus_untrained": [
+    0.2067,
+    0.1613,
+    0.2535
+   ],
+   "many_minus_1": [
+    0.0101,
+    -0.0054,
+    0.0259
+   ],
+   "many_minus_4": [
+    -0.001,
+    -0.0227,
+    0.0232
+   ],
+   "many_minus_16": [
+    0.0084,
+    -0.0094,
+    0.0257
+   ]
+  },
+  "trained on US, tested on Istanbul": {
+   "people": 255,
+   "runs": {
+    "untrained": [
+     0.4098,
+     0.4471,
+     0.451
+    ],
+    "artificial": [
+     0.5667,
+     0.5549
+    ],
+    "1": [
+     0.6294,
+     0.6529,
+     0.6549,
+     0.6647,
+     0.6549,
+     0.6431
+    ],
+    "4": [
+     0.6431,
+     0.6569,
+     0.6412
+    ],
+    "16": [
+     0.6941,
+     0.6902,
+     0.6392
+    ],
+    "256": [
+     0.6961,
+     0.6529,
+     0.6784,
+     0.6843
+    ]
+   },
+   "thumbnail": 0.5216,
+   "histogram": 0.2922,
+   "five_numbers": 0.2216,
+   "ct_fm": 0.6373,
+   "ct_fm_native_spacing": 0.4294,
+   "many_minus_untrained": [
+    0.242,
+    0.1915,
+    0.2928
+   ],
+   "many_minus_1": [
+    0.0279,
+    -0.0026,
+    0.0575
+   ],
+   "many_minus_4": [
+    0.0309,
+    0.0005,
+    0.0627
+   ],
+   "many_minus_16": [
+    0.0034,
+    -0.0373,
+    0.0459
+   ]
+  },
+  "trained on Istanbul, tested on US": {
+   "people": 248,
+   "runs": {
+    "untrained": [
+     0.7399,
+     0.754,
+     0.7077
+    ],
+    "artificial": [],
+    "1": [
+     0.9315,
+     0.9113,
+     0.9415,
+     0.9355
+    ],
+    "255": [
+     0.9335,
+     0.9355,
+     0.9335
+    ]
+   },
+   "thumbnail": 0.8044,
+   "histogram": 0.5988,
+   "five_numbers": 0.502,
+   "many_minus_untrained": [
+    0.2003,
+    0.1552,
+    0.2493
+   ],
+   "many_minus_1": [
+    0.0042,
+    -0.0151,
+    0.0244
+   ]
+  }
+ },
+ "reading_istanbul": {
+  "people": 318,
+  "age_r2": {
+   "five_numbers": [
+    0.2308
+   ],
+   "ct_fm": [
+    0.7187
+   ],
+   "ct_fm_native_spacing": [
+    0.6726
+   ],
+   "histogram": [
+    0.503
+   ],
+   "thumbnail": [
+    0.4822
+   ],
+   "untrained": [
+    0.5844,
+    0.579,
+    0.5579
+   ],
+   "artificial": [
+    0.5415,
+    0.5359
+   ],
+   "16": [
+    0.6146,
+    0.6225,
+    0.6152
+   ],
+   "1": [
+    0.6666,
+    0.6609,
+    0.5939,
+    0.5933,
+    0.6376,
+    0.6485
+   ],
+   "256": [
+    0.618,
+    0.6396,
+    0.6165,
+    0.5853
+   ],
+   "4": [
+    0.5796,
+    0.6171,
+    0.5712
+   ]
+  },
+  "sex_auc": {
+   "five_numbers": [
+    0.897
+   ],
+   "ct_fm": [
+    0.9942
+   ],
+   "ct_fm_native_spacing": [
+    0.9957
+   ],
+   "histogram": [
+    0.9234
+   ],
+   "thumbnail": [
+    0.9587
+   ],
+   "untrained": [
+    0.9762,
+    0.9699,
+    0.9662
+   ],
+   "artificial": [
+    0.9878,
+    0.9907
+   ],
+   "16": [
+    0.9917,
+    0.9877,
+    0.9923
+   ],
+   "1": [
+    0.9947,
+    0.9916,
+    0.9942,
+    0.9891,
+    0.9863,
+    0.9934
+   ],
+   "256": [
+    0.9926,
+    0.9921,
+    0.991,
+    0.9944
+   ],
+   "4": [
+    0.9925,
+    0.988,
+    0.99
+   ]
+  },
+  "findings_auc": {
+   "five_numbers": [
+    0.6183
+   ],
+   "ct_fm": [
+    0.6853
+   ],
+   "ct_fm_native_spacing": [
+    0.6582
+   ],
+   "histogram": [
+    0.6833
+   ],
+   "thumbnail": [
+    0.666
+   ],
+   "untrained": [
+    0.6549,
+    0.6627,
+    0.6514
+   ],
+   "artificial": [
+    0.6896,
+    0.6812
+   ],
+   "16": [
+    0.6951,
+    0.6864,
+    0.702
+   ],
+   "1": [
+    0.6946,
+    0.6771,
+    0.6939,
+    0.6882,
+    0.7016,
+    0.6802
+   ],
+   "256": [
+    0.7041,
+    0.6912,
+    0.7013,
+    0.6917
+   ],
+   "4": [
+    0.7021,
+    0.6927,
+    0.7043
+   ]
+  },
+  "differences": {
+   "age_r2": {
+    "gain_from_training": [
+     0.041,
+     -0.02,
+     0.099
+    ],
+    "1_minus_256": [
+     0.019,
+     -0.026,
+     0.064
+    ],
+    "4_minus_256": [
+     -0.026,
+     -0.076,
+     0.02
+    ],
+    "16_minus_256": [
+     0.003,
+     -0.033,
+     0.038
+    ]
+   },
+   "findings_auc": {
+    "gain_from_training": [
+     0.041,
+     0.022,
+     0.061
+    ],
+    "1_minus_256": [
+     -0.008,
+     -0.019,
+     0.004
+    ],
+    "4_minus_256": [
+     0.003,
+     -0.008,
+     0.013
+    ],
+    "16_minus_256": [
+     -0.003,
+     -0.014,
+     0.009
+    ]
+   }
+  }
+ },
+ "hidden_voxel_error_us": {
+  "800 steps, 1 patients": {
+   "error": 53047.5,
+   "ratio_to_many": 1.0402,
+   "interval": [
+    1.0066,
+    1.0735
+   ],
+   "passes_per_scan": 238.3,
+   "runs": 6
+  },
+  "800 steps, 4 patients": {
+   "error": 52717.3,
+   "ratio_to_many": 1.0337,
+   "interval": [
+    1.02,
+    1.0491
+   ],
+   "passes_per_scan": 59.7,
+   "runs": 3
+  },
+  "800 steps, 16 patients": {
+   "error": 50244.6,
+   "ratio_to_many": 0.9853,
+   "interval": [
+    0.9643,
+    1.0094
+   ],
+   "passes_per_scan": 15.7,
+   "runs": 3
+  },
+  "800 steps, 256 patients": {
+   "error": 50996.4,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9894,
+    1.0109
+   ],
+   "passes_per_scan": 1.0,
+   "runs": 4
+  },
+  "3200 steps, 1 patients": {
+   "error": 32555.2,
+   "ratio_to_many": 1.0849,
+   "interval": [
+    1.0455,
+    1.125
+   ],
+   "passes_per_scan": 953.2,
+   "runs": 6
+  },
+  "3200 steps, 4 patients": {
+   "error": 30916.4,
+   "ratio_to_many": 1.0303,
+   "interval": [
+    1.0089,
+    1.0542
+   ],
+   "passes_per_scan": 238.7,
+   "runs": 3
+  },
+  "3200 steps, 16 patients": {
+   "error": 30033.4,
+   "ratio_to_many": 1.0008,
+   "interval": [
+    0.9816,
+    1.023
+   ],
+   "passes_per_scan": 62.8,
+   "runs": 3
+  },
+  "3200 steps, 256 patients": {
+   "error": 30008.4,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9856,
+    1.0154
+   ],
+   "passes_per_scan": 3.8,
+   "runs": 4
+  },
+  "12800 steps, 1 patients": {
+   "error": 27652.6,
+   "ratio_to_many": 1.1627,
+   "interval": [
+    1.1153,
+    1.2115
+   ],
+   "passes_per_scan": 3812.7,
+   "runs": 6
+  },
+  "12800 steps, 4 patients": {
+   "error": 24268.6,
+   "ratio_to_many": 1.0204,
+   "interval": [
+    1.012,
+    1.0295
+   ],
+   "passes_per_scan": 954.9,
+   "runs": 3
+  },
+  "12800 steps, 16 patients": {
+   "error": 23810.9,
+   "ratio_to_many": 1.0012,
+   "interval": [
+    0.9918,
+    1.0101
+   ],
+   "passes_per_scan": 251.0,
+   "runs": 3
+  },
+  "12800 steps, 256 patients": {
+   "error": 23783.5,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9931,
+    1.007
+   ],
+   "passes_per_scan": 15.2,
+   "runs": 4
+  },
+  "artificial, 12800 steps": [
+   37026.4844,
+   36646.8242
+  ]
+ },
+ "hidden_voxel_error_istanbul": {
+  "800 steps, 1 patients": {
+   "error": 58021.8,
+   "ratio_to_many": 1.1463,
+   "interval": [
+    1.0802,
+    1.2267
+   ],
+   "passes_per_scan": 325.0,
+   "runs": 4
+  },
+  "800 steps, 255 patients": {
+   "error": 50615.1,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9527,
+    1.0494
+   ],
+   "passes_per_scan": 1.0,
+   "runs": 3
+  },
+  "3200 steps, 1 patients": {
+   "error": 37520.4,
+   "ratio_to_many": 1.1856,
+   "interval": [
+    1.1054,
+    1.2765
+   ],
+   "passes_per_scan": 1300.2,
+   "runs": 4
+  },
+  "3200 steps, 255 patients": {
+   "error": 31645.7,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9735,
+    1.0273
+   ],
+   "passes_per_scan": 4.1,
+   "runs": 3
+  },
+  "12800 steps, 1 patients": {
+   "error": 36109.3,
+   "ratio_to_many": 1.421,
+   "interval": [
+    1.2495,
+    1.5446
+   ],
+   "passes_per_scan": 5200.6,
+   "runs": 4
+  },
+  "12800 steps, 255 patients": {
+   "error": 25411.8,
+   "ratio_to_many": 1.0,
+   "interval": [
+    0.9929,
+    1.0068
+   ],
+   "passes_per_scan": 16.5,
+   "runs": 3
+  }
+ },
+ "hidden_voxel_error_runs": {
+  "1": [
+   25773.7246,
+   28320.0,
+   26270.8223,
+   27040.9551,
+   29596.0234,
+   28914.1113
+  ],
+  "4": [
+   24157.1777,
+   24467.5,
+   24181.209
+  ],
+  "16": [
+   23608.9082,
+   23824.6348,
+   23999.2109
+  ],
+  "256": [
+   23834.8652,
+   23643.2754,
+   23952.4199,
+   23703.2441
+  ]
+ },
+ "256 patients, 12800 steps against 800 steps": {
+  "US": {
+   "short": 0.7939,
+   "short_runs": [
+    0.7702,
+    0.8065,
+    0.8145,
+    0.7843
+   ],
+   "time_effect": [
+    0.0766,
+    0.0413,
+    0.1144
+   ],
+   "time_minus_patient": [
+    0.0667,
+    0.0341,
+    0.1013
+   ]
+  },
+  "Istanbul": {
+   "short": 0.5103,
+   "short_runs": [
+    0.5059,
+    0.502,
+    0.5235,
+    0.5098
+   ],
+   "time_effect": [
+    0.0966,
+    0.0578,
+    0.1333
+   ],
+   "time_minus_patient": [
+    0.075,
+    0.0364,
+    0.1113
+   ]
+  }
+ },
+ "four_times_longer_one_run_each": {
+  "US": {
+   "12800 steps": {
+    "1": 0.8649,
+    "256": 0.881,
+    "many_minus_1": [
+     0.0161,
+     -0.0101,
+     0.0444
+    ]
+   },
+   "25600 steps": {
+    "1": 0.877,
+    "256": 0.8831,
+    "many_minus_1": [
+     0.006,
+     -0.0222,
+     0.0343
+    ]
+   },
+   "51200 steps": {
+    "1": 0.881,
+    "256": 0.8851,
+    "many_minus_1": [
+     0.004,
+     -0.0202,
+     0.0282
+    ]
+   },
+   "untrained": [
+    0.5827,
+    0.5867,
+    0.5302
+   ]
+  },
+  "Istanbul": {
+   "12800 steps": {
+    "1": 0.6294,
+    "256": 0.6,
+    "many_minus_1": [
+     -0.0294,
+     -0.0667,
+     0.0078
+    ]
+   },
+   "25600 steps": {
+    "1": 0.6118,
+    "256": 0.6255,
+    "many_minus_1": [
+     0.0137,
+     -0.0275,
+     0.0529
+    ]
+   },
+   "51200 steps": {
+    "1": 0.6078,
+    "256": 0.6451,
+    "many_minus_1": [
+     0.0373,
+     0.0,
+     0.0745
+    ]
+   },
+   "untrained": [
+    0.3294,
+    0.3471,
+    0.3725
+   ]
+  },
+  "hidden_voxel_error_us": {
+   "12800 steps, 1 patients": {
+    "error": 25834.1,
+    "ratio_to_many": 1.0829,
+    "interval": [
+     1.0757,
+     1.0898
+    ],
+    "passes_per_scan": 2879.7,
+    "runs": 1
+   },
+   "12800 steps, 256 patients": {
+    "error": 23857.4,
+    "ratio_to_many": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "passes_per_scan": 15.2,
+    "runs": 1
+   },
+   "25600 steps, 1 patients": {
+    "error": 25196.7,
+    "ratio_to_many": 1.1555,
+    "interval": [
+     1.1443,
+     1.1677
+    ],
+    "passes_per_scan": 5759.3,
+    "runs": 1
+   },
+   "25600 steps, 256 patients": {
+    "error": 21805.3,
+    "ratio_to_many": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "passes_per_scan": 30.5,
+    "runs": 1
+   },
+   "51200 steps, 1 patients": {
+    "error": 25886.1,
+    "ratio_to_many": 1.2765,
+    "interval": [
+     1.26,
+     1.2937
+    ],
+    "passes_per_scan": 11518.7,
+    "runs": 1
+   },
+   "51200 steps, 256 patients": {
+    "error": 20279.8,
+    "ratio_to_many": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "passes_per_scan": 61.0,
+    "runs": 1
+   }
+  }
+ },
+ "three_times_larger_one_run_each": {
+  "US": {
+   "12800 steps": {
+    "1": 0.877,
+    "256": 0.881,
+    "many_minus_1": [
+     0.004,
+     -0.0242,
+     0.0323
+    ]
+   },
+   "untrained": [
+    0.6351,
+    0.6169,
+    0.5726
+   ]
+  },
+  "Istanbul": {
+   "12800 steps": {
+    "1": 0.5784,
+    "256": 0.6176,
+    "many_minus_1": [
+     0.0392,
+     0.0,
+     0.0784
+    ]
+   },
+   "untrained": [
+    0.3569,
+    0.3353,
+    0.3569
+   ]
+  },
+  "hidden_voxel_error_us": {
+   "3200 steps, 1 patients": {
+    "error": 32402.8,
+    "ratio_to_many": 1.0406,
+    "interval": [
+     1.0362,
+     1.0453
+    ],
+    "passes_per_scan": 719.9,
+    "runs": 1
+   },
+   "3200 steps, 256 patients": {
+    "error": 31139.0,
+    "ratio_to_many": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "passes_per_scan": 3.8,
+    "runs": 1
+   },
+   "12800 steps, 1 patients": {
+    "error": 26085.7,
+    "ratio_to_many": 1.0928,
+    "interval": [
+     1.0848,
+     1.1015
+    ],
+    "passes_per_scan": 2879.7,
+    "runs": 1
+   },
+   "12800 steps, 256 patients": {
+    "error": 23870.1,
+    "ratio_to_many": 1.0,
+    "interval": [
+     1.0,
+     1.0
+    ],
+    "passes_per_scan": 15.2,
+    "runs": 1
+   }
+  }
+ },
+ "comparing_instead_of_filling_in": {
+  "US": {
+   "runs": {
+    "1": [
+     0.7964,
+     0.7823
+    ],
+    "256": [
+     0.8246,
+     0.7944
+    ]
+   },
+   "untrained": [
+    0.5827,
+    0.5867,
+    0.5302
+   ],
+   "many_minus_untrained": [
+    0.2429,
+    0.1862,
+    0.3044
+   ],
+   "many_minus_1": [
+    0.0202,
+    -0.0222,
+    0.0625
+   ]
+  },
+  "Istanbul": {
+   "runs": {
+    "1": [
+     0.5353,
+     0.5157
+    ],
+    "256": [
+     0.5667,
+     0.5412
+    ]
+   },
+   "untrained": [
+    0.3294,
+    0.3471,
+    0.3725
+   ],
+   "many_minus_untrained": [
+    0.2042,
+    0.1497,
+    0.2595
+   ],
+   "many_minus_1": [
+    0.0284,
+    -0.0167,
+    0.0755
+   ]
+  }
+ },
+ "other_scoring": {
+  "US": {
+   "16 components": {
+    "untrained": 0.4019,
+    "1": 0.5312,
+    "256": 0.564,
+    "thumbnail": 0.3165,
+    "ct_fm": 0.3609,
+    "ct_fm_native_spacing": 0.2581
+   },
+   "32 components": {
+    "untrained": 0.5457,
+    "1": 0.7524,
+    "256": 0.7707,
+    "thumbnail": 0.5161,
+    "ct_fm": 0.5726,
+    "ct_fm_native_spacing": 0.4496
+   },
+   "64 components (the fixed choice)": {
+    "untrained": 0.5665,
+    "1": 0.8606,
+    "256": 0.8705,
+    "thumbnail": 0.6593,
+    "ct_fm": 0.7298,
+    "ct_fm_native_spacing": 0.6593
+   },
+   "128 components": {
+    "untrained": 0.5759,
+    "1": 0.8999,
+    "256": 0.9073,
+    "thumbnail": 0.7621,
+    "ct_fm": 0.8589,
+    "ct_fm_native_spacing": 0.8528
+   },
+   "no whitening": {
+    "untrained": 0.2345,
+    "1": 0.5924,
+    "256": 0.6391,
+    "thumbnail": 0.5907,
+    "ct_fm": 0.3528,
+    "ct_fm_native_spacing": 0.2581
+   },
+   "plain distance": {
+    "untrained": 0.463,
+    "1": 0.7923,
+    "256": 0.8014,
+    "thumbnail": 0.6048,
+    "ct_fm": 0.6573,
+    "ct_fm_native_spacing": 0.5806
+   },
+   "average features only": {
+    "untrained": 0.3878,
+    "1": 0.8606,
+    "256": 0.8377,
+    "ct_fm": 0.7581,
+    "ct_fm_native_spacing": 0.7762
+   }
+  },
+  "Istanbul": {
+   "16 components": {
+    "untrained": 0.2529,
+    "1": 0.3095,
+    "256": 0.3358,
+    "thumbnail": 0.1941,
+    "ct_fm": 0.2255,
+    "ct_fm_native_spacing": 0.1471
+   },
+   "32 components": {
+    "untrained": 0.3222,
+    "1": 0.4693,
+    "256": 0.5093,
+    "thumbnail": 0.3275,
+    "ct_fm": 0.351,
+    "ct_fm_native_spacing": 0.2373
+   },
+   "64 components (the fixed choice)": {
+    "untrained": 0.3497,
+    "1": 0.5853,
+    "256": 0.6069,
+    "thumbnail": 0.4392,
+    "ct_fm": 0.5294,
+    "ct_fm_native_spacing": 0.3412
+   },
+   "128 components": {
+    "untrained": 0.3484,
+    "1": 0.6425,
+    "256": 0.6657,
+    "thumbnail": 0.5373,
+    "ct_fm": 0.6529,
+    "ct_fm_native_spacing": 0.4902
+   },
+   "no whitening": {
+    "untrained": 0.1477,
+    "1": 0.3092,
+    "256": 0.3466,
+    "thumbnail": 0.3863,
+    "ct_fm": 0.1843,
+    "ct_fm_native_spacing": 0.149
+   },
+   "plain distance": {
+    "untrained": 0.2536,
+    "1": 0.5026,
+    "256": 0.5255,
+    "thumbnail": 0.3667,
+    "ct_fm": 0.4196,
+    "ct_fm_native_spacing": 0.302
+   },
+   "average features only": {
+    "untrained": 0.232,
+    "1": 0.5866,
+    "256": 0.5564,
+    "ct_fm": 0.5412,
+    "ct_fm_native_spacing": 0.4627
+   }
+  }
+ },
+ "looked_at_afterwards_256_minus_1": {
+  "US": {
+   "people": 248,
+   "gaps": [
+    0.0099,
+    0.0202,
+    0.004,
+    0.004
+   ],
+   "together": [
+    0.0095,
+    -0.0066,
+    0.0263
+   ]
+  },
+  "Istanbul": {
+   "people": 255,
+   "gaps": [
+    0.0216,
+    0.0284,
+    0.0373,
+    0.0392
+   ],
+   "together": [
+    0.0316,
+    0.0071,
+    0.0562
+   ]
+  },
+  "order": [
+   "main exam",
+   "learning by comparing",
+   "four times longer",
+   "three times larger"
+  ]
+ }
+}
