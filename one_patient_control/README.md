@@ -48,6 +48,35 @@ I looked at this after I had seen the results, so read it as a hint. In Istanbul
 
 All of these models learned from American scans. So my best guess is this. At home, one patient was about as good as 256. In another country, the extra patients helped a little. The other way round, trained in Istanbul and tested in the US, the gap was 1.5 points, so the guess is not a safe one.
 
+### 5. Then I took away the last patient
+
+One patient came close to 256. So I asked what happens with none.
+
+Scanners are tested on plastic chests. They have ribs, a heart and vessels, and nobody inside. I trained the same model on one CT scan of such a chest, three times, and gave it the same exam. I wrote the pass mark down first: at least 5 points above the made-up scans.
+
+| Trained on | US, 248 people | 381 more Americans |
+| --- | --- | --- |
+| Nothing. Random weights | 57% | 52% |
+| No model. A simple measure of texture | 73% | 72% |
+| Made-up scans, no patient | 76% | 74% |
+| **One plastic chest** | **84%** | **83%** |
+| 1 patient | 86% | |
+| 256 patients | 87% | |
+
+The second exam has more people to choose from, so it is harder. Compare within a column. It is empty for the patient models because they had trained on people from that group.
+
+The plastic chest ended 2.9 points below 256 patients (95% interval 0.1 to 5.8). It was not the only odd teacher that worked. A small universe, made on the computer by letting gravity pull 17 million particles together, reached 84% and 80%. In single runs, a hair root got 83% and a piece of windpipe 82%. My guess is that any branching structure will do.
+
+I read this as a result about the exam. Finding the same person again takes very little medical knowledge. With no learning at all, a simple measure of texture already finds 73%. So this exam cannot say how many patients a model needs, and that includes my own one-patient result above.
+
+It did not help with disease. I gave the frozen models 100 labelled people from Istanbul and asked for 18 findings from the radiology reports. The plastic chest did no better than a plain histogram of the scan.
+
+So the use is as a check. Train your recipe once on a plastic chest and give it your exam. If it comes close to your real model, the exam says little about what your model learned from patients.
+
+Limits: one small model, one kind of exam, and a recipe that was tuned on people. The plastic chest was designed by people who know anatomy, so "no patient data" is right and "no human knowledge" is not. Most of the code and the runs were done with Claude, an AI model. A second session recomputed the scores and ran the exam with the 381 people. The runs of this section are not in `results.json`.
+
+Plastic chest: *Lung Phantom*, The Cancer Imaging Archive, CC BY 3.0. [doi:10.7937/K9/TCIA.2015.08A1IXOO](https://doi.org/10.7937/K9/TCIA.2015.08A1IXOO)
+
 ## How I tried to break it
 
 - Maybe the model only recognises the scanner. So I let it choose only among people scanned on the same scanner model. With fewer people to choose from, every score goes up. One patient reached 93% in the US group and 65% in Istanbul, 256 patients 94% and 68%, and the thumbnail 80% and 52%.
