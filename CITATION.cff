@@ -10,11 +10,12 @@ license: MIT
 repository-code: "https://github.com/dsugurtuna/weigh-the-lung"
 abstract: >-
   A check on 39,330 pairs of yearly chest CT scans from 22,111 people in the
-  National Lung Screening Trial. On 26,962 pairs taken on the same scanner
-  model, the typical yearly change is 7.2% for lung volume and 4.0% for lung
-  mass. Volume follows the depth of the breath. Mass mostly does not. Toshiba
-  Aquilion scans need an air and blood HU fix first. A check on the raw images
-  of 172 scans and a small pilot with the CT-FM model are included.
+  National Lung Screening Trial. On 26,962 pairs taken on the same GE, Siemens
+  or Philips scanner model, the typical yearly change is 7.2% for lung volume
+  and 4.0% for lung mass. Volume follows the depth of the breath. Mass mostly
+  does not. Toshiba Aquilion scans need an air and blood HU fix first. A check
+  on the raw images of 172 scans and a small pilot with the CT-FM model are
+  included.
 keywords:
   - chest CT
   - lung volume
