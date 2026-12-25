@@ -252,7 +252,7 @@ def main() -> None:
     ax.set_xticklabels(labels, fontsize=7.6)
     ax.set_ylabel("Year-to-year Robust SD (1.4826 × MAD, %)")
     ax.set_ylim(0, 27.5)
-    ax.set_title("B. Mass Cuts Variability 1.7–4.2× (Until Toshiba Drift)")
+    ax.set_title("B. Mass Cuts Variability 1.3–4.2× (Until Toshiba Drift)")
     ax.legend(loc="upper left", fontsize=7.4, framealpha=0.92)
 
     # --- Panel C: Worst-case false >=2 pp move rate ---
