@@ -33,7 +33,7 @@ def main() -> None:
 
     # (row label, % of pairs where volume moved by more than 10%, same for mass)
     rows = [
-        (f"Same scanner model\n{everyone['n_pairs']:,} pairs", everyone["vol_pct_gt10"], everyone["mass_pct_gt10"]),
+        (f"Same scanner model\nGE, Siemens, Philips\n{everyone['n_pairs']:,} pairs", everyone["vol_pct_gt10"], everyone["mass_pct_gt10"]),
         (f"One weak breath\n{weak['n_pairs']:,} pairs", weak["vol"]["pct_gt_10"], weak["mass"]["pct_gt_10"]),
     ]
 
