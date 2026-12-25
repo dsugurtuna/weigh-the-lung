@@ -18,6 +18,8 @@ I started with the cleanest group: 26,962 pairs where both scans came from the s
 
 The gap is wider for big changes. Volume moved by more than 10% in 24.6% of the pairs. Mass did that in 4.4%.
 
+When the scanner model changed between the two scans (9,937 pairs), mass was less steady. It moved by more than 10% in 11.5% of them. Volume did in 28.0%.
+
 ### 2. A weak breath shows it best
 
 In 251 pairs, the trial readers had marked one of the two scans as a weak breath hold. Here the typical change in volume was 22.0%. Mass changed by 5.3%.
@@ -44,6 +46,8 @@ The fix is only needed where the air value drifts. Applied to the Toshiba scans 
 
 Panel D uses 26,946 of the 26,962 pairs. The other 16 had no windpipe measurement in at least one scan.
 
+Panels B and D show a simpler fix that uses the windpipe alone. It gets to 5.7%. The 5.1% above uses both spots.
+
 ### 5. The raw images say the same
 
 Everything above comes from tables of measurements. To be sure, I went back to the images themselves for 172 scans. 140 came from the trial. The other 32 came from RIDER Lung CT: 16 people, each scanned twice on the same day.
@@ -55,6 +59,8 @@ In each scan I measured how much of the lung looks dense (between -600 and -250 
 | 40 pairs with scarring noted on both scans | 31.5% | 16.2% |
 | 20 pairs with one weak breath | 63.0% | 41.0% |
 | 16 people scanned twice on the same day | 9.5% | 4.1% |
+
+Plain millilitres of dense tissue, divided by nothing, were about as steady: 17.9%, 37.2% and 5.6%. So most of the gain comes from not dividing by lung volume, and little from dividing by mass.
 
 ### 6. Dividing by mass fixes only about half of it
 
@@ -80,6 +86,10 @@ The first check also showed a cost: the model got worse at spotting the scarring
 
 So the add-on did not do its job, and I am leaving it there. The lesson I took: to test whether something is gone, use new people and a new probe.
 
+### 8. A side study: how many patients does a model need?
+
+I trained the same small 3D model on 256 people, on one person, and on a CT scan of a plastic chest with nobody inside. Then it had to find each person again in a later scan. It got 87%, 86% and 84%. So that exam says little about how many patients a model needs. The whole story is in [`one_patient_control/`](one_patient_control/README.md).
+
 ## What was already known
 
 Correcting lung CT numbers for breath depth is not a new idea. In emphysema research, Stoel and colleagues showed in 2008 that correcting lung density for lung volume cuts the noise in follow-up scans by half ([Stoel et al., 2008](https://doi.org/10.1513/pats.200804-040QC)). The "dry sponge" model goes one step further. It assumes that lung mass stays the same while volume changes. Staring and colleagues tested it in 2014 next to methods that do not need that assumption, and reported that the assumption is not valid ([Staring et al., 2014](https://doi.org/10.1118/1.4851535)).
@@ -96,7 +106,7 @@ Three habits help:
 
 - Report lung mass next to lung volume. If volume moved and mass did not, suspect the breath.
 - Check the air value in the windpipe before you trust mass. If it is far from -1000 HU, fix the HU scale first.
-- Report dense tissue per gram of lung, and remember that this removes only about half of the breath effect.
+- Report dense tissue in millilitres or per gram of lung, not as a share of lung volume. Either way, this removes only about half of the breath effect.
 
 ## How it was done
 
@@ -115,6 +125,7 @@ Three habits help:
 - Mass only stays the same when the tissue stays the same. Fluid or inflammation adds real mass. In that case a change in mass is a signal and not noise.
 - The AI model test is small: 70 training pairs, 60 new people for the breath, 100 for the scarring flag, one model and one way of summing up a scan.
 - The raw image check on Toshiba has 10 pairs. Use 16.5% to 5.1% (2,431 pairs) as the estimate and 12.1% to 1.5% as a confirmation.
+- This is research, not clinical advice. Do not use it for a patient.
 
 ## What's in here
 
