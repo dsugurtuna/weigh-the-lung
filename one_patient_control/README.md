@@ -65,7 +65,7 @@ Scanners are tested on plastic chests. They have ribs, a heart and vessels, and 
 
 The second exam has more people to choose from, so it is harder. Compare within a column. It is empty for the patient models because they had trained on people from that group.
 
-The plastic chest ended 2.9 points below 256 patients (95% interval 0.1 to 5.8). It was not the only odd teacher that worked. A small universe, made on the computer by letting gravity pull 17 million particles together, reached 84% and 80%. In single runs, a hair root got 83% and a piece of windpipe 82%. My guess is that any branching structure will do.
+The plastic chest ended 2.9 points below 256 patients (95% interval 0.1 to 5.8). It was not the only odd teacher that worked. A small universe, made on the computer by letting gravity pull 17 million particles together, reached 84% and 80%. In single runs, two electron microscope scans did well too: a mouse hair root got 83%, and human airway cells grown in the lab got 82%. I tried ten odd teachers in all. Only two passed my rule in three fresh runs, the chest and the universe. Some did worse than the made-up scans. Trees grown on the computer got 69% in one run, so branching alone is not enough. I don't know what the good ones share.
 
 I read this as a result about the exam. Finding the same person again takes very little medical knowledge. With no learning at all, a simple measure of texture already finds 73%. So this exam cannot say how many patients a model needs, and that includes my own one-patient result above.
 
@@ -73,9 +73,11 @@ It did not help with disease. I gave the frozen models 100 labelled people from 
 
 So the use is as a check. Train your recipe once on a plastic chest and give it your exam. If it comes close to your real model, the exam says little about what your model learned from patients.
 
-Limits: one small model, one kind of exam, and a recipe that was tuned on people. The plastic chest was designed by people who know anatomy, so "no patient data" is right and "no human knowledge" is not. Most of the code and the runs were done with Claude, an AI model. A second session recomputed the scores and ran the exam with the 381 people. The runs of this section are not in `results.json`.
+Limits: one small model, one kind of exam, and a recipe that was tuned on people. The plastic chest was designed by people who know anatomy, so "no patient data" is right and "no human knowledge" is not. Most of the code and the runs were done with Claude, an AI model. A second session recomputed the scores and ran the exam with the 381 people. The runs of this part are not in `results.json`.
 
 Plastic chest: *Lung Phantom*, The Cancer Imaging Archive, CC BY 3.0. [doi:10.7937/K9/TCIA.2015.08A1IXOO](https://doi.org/10.7937/K9/TCIA.2015.08A1IXOO)
+
+Mouse hair root and human airway cells: OpenOrganelle, Janelia Research Campus, CC BY 4.0. [doi:10.25378/janelia.23969052](https://doi.org/10.25378/janelia.23969052) and [doi:10.25378/janelia.25625346](https://doi.org/10.25378/janelia.25625346)
 
 ## How I tried to break it
 
@@ -110,7 +112,7 @@ I think this matters most for rare lung diseases, where there are few people to 
 - Exam: 32 cubes per scan, frozen model, no labels, no further training. For each person I take the most similar scan from the other visit. The score is how often it belongs to the same person, averaged over both directions.
 - People: nobody is in both the training and the exam. The American scans come from the National Lung Screening Trial (NLST), the Istanbul scans from CT-RATE.
 - Rules: I wrote down what would count as a yes before running the exam. It is in [PLAN.md](PLAN.md). That is a private note with the time from my own computer, not a public registration.
-- Runs: every run of the exam is in [results.json](results.json). None was dropped.
+- Runs: every run of the exam is in [results.json](results.json), and none was dropped. Part 5 is the exception. Its runs are not in the file.
 - Intervals: people and training runs are resampled together, 10,000 times.
 
 ## Limits
@@ -122,6 +124,7 @@ I think this matters most for rare lung diseases, where there are few people to 
 - Finding the same person again tests what the model sees. It is not a clinical task. The clinical part of my exam, the report findings, was too weak for every model to say much.
 - The longer runs and the larger model were done once each, so they prove little on their own.
 - Everyone in NLST was a current or former heavy smoker, and those scanners are from the early 2000s.
+- This is research, not clinical advice. Do not use it for a patient.
 
 ## What's in here
 
